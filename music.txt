@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "title": "TEST",
+    "artist": "TEST",
+    "cover": "封面圖片網址",
+    "url": "https://209147.github.io/music/%E6%9A%AE%E8%89%B2%E7%B6%93%E5%B9%B4.mp3"
+  },
+  {
+    "title": "第二首歌的歌名",
+    "artist": "歌手名稱",
+    "cover": "封面圖片網址",
+    "url": "MP3音樂網址"
+  }
+]

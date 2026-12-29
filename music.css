@@ -19,8 +19,18 @@
 #ssGate #ssMusic .ssm-controls{display:flex;align-items:center;justify-content:space-between;gap:3px}
 #ssGate#ssGate #ssMusic .ssm-controls button{display:grid!important;place-items:center;width:32px!important;height:32px!important;min-width:0!important;flex:none;margin:0!important;padding:0!important;border:1px solid transparent!important;border-radius:50%!important;background:transparent!important;color:#dbc9b8!important;box-shadow:none!important;transition:color .3s,background .3s,border-color .3s!important}
 #ssGate#ssGate #ssMusic .ssm-controls button:is(:hover,:focus-visible,[aria-pressed=true]){color:#f4dbc0!important;background:#a58a751a!important;border-color:#a58a7555!important}
-#ssGate#ssGate #ssMusic #ssm-play{width:44px!important;height:44px!important;border-color:#b99a7b!important;color:#f0dfcc!important;background:#3b2c38!important;box-shadow:none!important}
+#ssGate#ssGate #ssMusic #ssm-play{position:relative!important;isolation:isolate;overflow:visible!important;width:44px!important;height:44px!important;border-color:#b99a7b!important;color:#f0dfcc!important;background:#3b2c38!important;box-shadow:none!important;transition:background .3s,border-color .3s,box-shadow .5s!important}
 #ssGate#ssGate #ssMusic #ssm-play:hover{background:#4a3544!important}
+/* The luminous ring rotates as one piece; the play/pause glyph stays upright. */
+#ssGate#ssGate #ssMusic #ssm-play::before,#ssGate#ssGate #ssMusic #ssm-play::after{content:"";position:absolute;box-sizing:border-box;border-radius:50%;pointer-events:none;opacity:0}
+#ssGate#ssGate #ssMusic #ssm-play::before{inset:-5px;border:1px solid transparent;border-top-color:#f3d6ad;border-right-color:#c4a08b99;border-bottom-color:#bd928c26;border-left-color:#e6b9a940;transform-origin:center;box-shadow:0 0 7px #d7b78b33}
+#ssGate#ssGate #ssMusic #ssm-play::after{inset:-3px;border:1px solid #e4c3a3;box-shadow:0 0 7px #d5a88e66,inset 0 0 5px #e2bfa044;transform-origin:center}
+#ssGate#ssGate:has(>#ssMusicTab[data-music-playing]) #ssMusic #ssm-play{border-color:#e1bd98!important;box-shadow:0 0 13px #cb9e7950,inset 0 0 9px #d7b28d19!important}
+#ssGate#ssGate:has(>#ssMusicTab[data-music-playing]) #ssMusic #ssm-play::before{opacity:1;animation:ssmRingSpin 5s linear infinite!important}
+#ssGate#ssGate:has(>#ssMusicTab[data-music-playing]) #ssMusic #ssm-play::after{animation:ssmLightWave 2.5s cubic-bezier(.15,.45,.4,1) infinite!important}
+@keyframes ssmRingSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes ssmLightWave{0%{opacity:0;transform:scale(.94)}15%{opacity:.65}85%,100%{opacity:0;transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){#ssGate#ssGate:has(>#ssMusicTab[data-music-playing]) #ssMusic #ssm-play::before,#ssGate#ssGate:has(>#ssMusicTab[data-music-playing]) #ssMusic #ssm-play::after{animation:none!important}}
 #ssGate #ssMusic button svg,#ssGate #ssMusic .ssm-volume svg{width:19px;height:19px;pointer-events:none;display:block}
 #ssGate #ssMusic button:disabled{opacity:.38!important}
 #ssGate #ssMusic .ssm-volume{display:flex;align-items:center;gap:9px;color:#c7ac8d;font-size:10px}

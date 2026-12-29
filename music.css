@@ -1,0 +1,47 @@
+/* Music player — narrow, vertical Huo layout. Shared music.js remains unchanged. */
+#ssGate #ssMusic{grid-column:1/-1;min-width:0;min-height:0;width:100%;height:auto;color:#e0d4c7;font-family:"Noto Serif TC",serif;box-sizing:border-box}
+#ssGate #ssMusic[hidden]{display:none!important}
+#ssGate #ssMusic .ssm-shell{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;height:auto;box-sizing:border-box;padding:2px 0}
+#ssGate #ssMusic .ssm-now{display:flex;align-items:center;min-width:0}
+#ssGate #ssMusic .ssm-art{display:none!important}
+#ssGate #ssMusic .ssm-meta{width:100%;min-width:0;display:grid;gap:8px;text-align:center}
+#ssGate #ssMusic .ssm-title{font-size:18px;font-weight:600;color:#f0dfcc;overflow-wrap:anywhere;letter-spacing:.07em;line-height:1.5}
+#ssGate #ssMusic .ssm-artist,#ssGate #ssMusic .ssm-times,#ssGate #ssMusic .ssm-status{font-size:11px;color:#bca996;line-height:1.5}
+#ssGate #ssMusic .ssm-artist:empty,#ssGate #ssMusic .ssm-status:empty,#ssGate #ssMusic .ssm-list:empty{display:none}
+#ssGate #ssMusic .ssm-times{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+#ssGate #ssMusic input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;height:3px;min-height:0;margin:6px 0;padding:0;border:0;border-radius:10px;background:#55414e;outline-offset:5px;accent-color:#c7ac8d}
+#ssGate #ssMusic .ssm-seek{background:linear-gradient(to right,#c7ac8d var(--ssm-fill,0%),#55414e var(--ssm-fill,0%))!important}
+#ssGate #ssMusic input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:#e1c7a9;border:0}
+#ssGate #ssMusic input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#e1c7a9;border:0}
+#ssGate #ssMusic .ssm-controls{display:flex;align-items:center;justify-content:space-between;gap:3px}
+#ssGate#ssGate #ssMusic .ssm-controls button{display:grid!important;place-items:center;width:32px!important;height:32px!important;min-width:0!important;flex:none;margin:0!important;padding:0!important;border:1px solid transparent!important;border-radius:50%!important;background:transparent!important;color:#dbc9b8!important;box-shadow:none!important;transition:color .3s,background .3s,border-color .3s!important}
+#ssGate#ssGate #ssMusic .ssm-controls button:is(:hover,:focus-visible,[aria-pressed=true]){color:#f4dbc0!important;background:#a58a751a!important;border-color:#a58a7555!important}
+#ssGate#ssGate #ssMusic #ssm-play{width:44px!important;height:44px!important;border-color:#b99a7b!important;color:#f0dfcc!important;background:#3b2c38!important;box-shadow:none!important}
+#ssGate#ssGate #ssMusic #ssm-play:hover{background:#4a3544!important}
+#ssGate #ssMusic button svg,#ssGate #ssMusic .ssm-volume svg{width:19px;height:19px;pointer-events:none;display:block}
+#ssGate #ssMusic button:disabled{opacity:.38!important}
+#ssGate #ssMusic .ssm-volume{display:flex;align-items:center;gap:9px;color:#c7ac8d;font-size:10px}
+#ssGate #ssMusic .ssm-volume svg{flex:none;width:17px;height:17px}
+#ssGate #ssMusic .ssm-volume input{flex:1;min-width:0}
+#ssGate #ssMusic .ssm-volume span{flex:none;width:30px;text-align:right}
+#ssGate #ssMusic .ssm-list{flex:none;min-height:0;max-height:150px;overflow:auto;scrollbar-width:thin;scrollbar-color:#806776 transparent;border-top:1px solid #a58a7545}
+#ssGate#ssGate #ssMusic .ssm-track{display:grid!important;grid-template-columns:21px minmax(0,1fr) 17px;grid-template-rows:auto auto;align-items:center;gap:3px 7px;width:100%!important;margin:0!important;padding:12px 5px!important;border:0!important;border-radius:0!important;border-bottom:1px solid #a58a7530!important;background:transparent!important;text-align:left!important;color:#ddd0c4!important;font:400 12px/1.5 "Noto Serif TC",serif!important;letter-spacing:0!important;box-shadow:none!important}
+#ssGate #ssMusic .ssm-num{grid-column:1;grid-row:1/3;color:#a58e7a;font-size:10px}
+#ssGate #ssMusic .ssm-track-name{grid-column:2;grid-row:1;white-space:normal;overflow-wrap:anywhere;min-width:0}
+#ssGate #ssMusic .ssm-track-artist{grid-column:2;grid-row:2;color:#ae9684;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ssGate #ssMusic .ssm-track-artist:empty{display:none}
+#ssGate #ssMusic .ssm-track-mark{grid-column:3;grid-row:1/3;display:grid;place-items:center;width:17px;height:17px;line-height:1}
+#ssGate #ssMusic .ssm-track-mark svg{width:14px;height:14px}
+#ssGate#ssGate #ssMusic .ssm-track:is(:hover,.ssm-current){color:#ecd0af!important;background:#a58a7514!important}
+#ssGate:has(>#ssMusicTab[data-music-playing]) #ssMusic .ssm-current .ssm-track-mark svg{display:none!important}
+#ssGate:has(>#ssMusicTab[data-music-playing]) #ssMusic .ssm-current .ssm-track-mark::after{content:"♪";display:block;color:#d9bc99;font:17px/1 "Segoe UI Symbol",sans-serif;pointer-events:none}
+#ssGate #ssMusic .ssm-status{text-align:center}
+#ssGate #ssMusic .ssm-retry{font-size:12px!important}
+#ssGate#ssGate>#ssMusicTab[data-music-playing]{color:#dfbd98!important}
+#ssGate#ssGate>#ssMusicTab>svg path+path{display:none}
+#ssGate#ssGate[compact]>section:has(>#ssMusic:not([hidden])){width:min(280px,calc(100vw - 20px))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;height:auto!important;grid-template-rows:auto!important;padding:16px!important}
+#ssGate[compact] #ssMusic{height:auto}
+#ssGate[compact] #ssMusic .ssm-shell{height:auto;gap:12px}
+#ssGate[compact] #ssMusic .ssm-title{font-size:16px}
+#ssGate[compact] #ssMusic .ssm-list{flex:none;max-height:150px}
+

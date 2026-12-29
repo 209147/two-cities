@@ -1,11 +1,14 @@
 /* Music player — narrow, vertical Huo layout. Shared music.js remains unchanged. */
-#ssGate #ssMusic{grid-column:1/-1;min-width:0;min-height:0;width:100%;height:auto;color:#e0d4c7;font-family:"Noto Serif TC",serif;box-sizing:border-box}
+#ssGate #ssMusic{grid-column:1/-1;min-width:0;min-height:0;width:100%;height:100%;color:#e0d4c7;font-family:"Noto Serif TC",serif;box-sizing:border-box}
 #ssGate #ssMusic[hidden]{display:none!important}
-#ssGate #ssMusic .ssm-shell{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;height:auto;box-sizing:border-box;padding:2px 0}
-#ssGate #ssMusic .ssm-now{display:flex;align-items:center;min-width:0}
-#ssGate #ssMusic .ssm-art{display:none!important}
-#ssGate #ssMusic .ssm-meta{width:100%;min-width:0;display:grid;gap:8px;text-align:center}
-#ssGate #ssMusic .ssm-title{font-size:18px;font-weight:600;color:#f0dfcc;overflow-wrap:anywhere;letter-spacing:.07em;line-height:1.5}
+#ssGate #ssMusic .ssm-shell{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0;height:100%;box-sizing:border-box;padding:3px 0;overflow:auto}
+#ssGate #ssMusic .ssm-now{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+#ssGate #ssMusic .ssm-art{position:relative;display:grid!important;place-items:center;width:112px;aspect-ratio:1;flex:none;overflow:hidden;border:1px solid #a58a7566;border-radius:5px;background:linear-gradient(145deg,#44323f,#241c27);color:#c7ac8d}
+#ssGate #ssMusic .ssm-art>svg{width:52%;height:52%}
+#ssGate #ssMusic .ssm-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ssGate #ssMusic .ssm-art>img[hidden]{display:none!important}
+#ssGate #ssMusic .ssm-meta{width:100%;min-width:0;display:grid;gap:6px;text-align:center}
+#ssGate #ssMusic .ssm-title{font-size:17px;font-weight:600;color:#f0dfcc;overflow-wrap:anywhere;letter-spacing:.07em;line-height:1.5}
 #ssGate #ssMusic .ssm-artist,#ssGate #ssMusic .ssm-times,#ssGate #ssMusic .ssm-status{font-size:11px;color:#bca996;line-height:1.5}
 #ssGate #ssMusic .ssm-artist:empty,#ssGate #ssMusic .ssm-status:empty,#ssGate #ssMusic .ssm-list:empty{display:none}
 #ssGate #ssMusic .ssm-times{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
@@ -24,7 +27,7 @@
 #ssGate #ssMusic .ssm-volume svg{flex:none;width:17px;height:17px}
 #ssGate #ssMusic .ssm-volume input{flex:1;min-width:0}
 #ssGate #ssMusic .ssm-volume span{flex:none;width:30px;text-align:right}
-#ssGate #ssMusic .ssm-list{flex:none;min-height:0;max-height:150px;overflow:auto;scrollbar-width:thin;scrollbar-color:#806776 transparent;border-top:1px solid #a58a7545}
+#ssGate #ssMusic .ssm-list{flex:1 1 0;min-height:60px;overflow:auto;scrollbar-width:thin;scrollbar-color:#806776 transparent;border-top:1px solid #a58a7545}
 #ssGate#ssGate #ssMusic .ssm-track{display:grid!important;grid-template-columns:21px minmax(0,1fr) 17px;grid-template-rows:auto auto;align-items:center;gap:3px 7px;width:100%!important;margin:0!important;padding:12px 5px!important;border:0!important;border-radius:0!important;border-bottom:1px solid #a58a7530!important;background:transparent!important;text-align:left!important;color:#ddd0c4!important;font:400 12px/1.5 "Noto Serif TC",serif!important;letter-spacing:0!important;box-shadow:none!important}
 #ssGate #ssMusic .ssm-num{grid-column:1;grid-row:1/3;color:#a58e7a;font-size:10px}
 #ssGate #ssMusic .ssm-track-name{grid-column:2;grid-row:1;white-space:normal;overflow-wrap:anywhere;min-width:0}
@@ -42,6 +45,8 @@
 #ssGate#ssGate[compact]>section:has(>#ssMusic:not([hidden])){width:min(280px,calc(100vw - 20px))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;height:auto!important;grid-template-rows:auto!important;padding:16px!important}
 #ssGate[compact] #ssMusic{height:auto}
 #ssGate[compact] #ssMusic .ssm-shell{height:auto;gap:12px}
-#ssGate[compact] #ssMusic .ssm-title{font-size:16px}
-#ssGate[compact] #ssMusic .ssm-list{flex:none;max-height:150px}
-
+#ssGate[compact] #ssMusic .ssm-now{flex-direction:row;gap:10px}
+#ssGate[compact] #ssMusic .ssm-art{width:62px}
+#ssGate[compact] #ssMusic .ssm-meta{flex:1;text-align:left}
+#ssGate[compact] #ssMusic .ssm-title{font-size:14px}
+#ssGate[compact] #ssMusic .ssm-list{flex:none;min-height:0;max-height:150px}

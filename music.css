@@ -51,6 +51,10 @@
 #ssGate #ssMusic .ssm-status{text-align:center}
 #ssGate #ssMusic .ssm-retry{font-size:12px!important}
 #ssGate#ssGate>#ssMusicTab[data-music-playing]{color:#dfbd98!important}
+#ssGate#ssGate>#ssMusicTab>svg{transform:translateY(0);transition:transform .35s ease-out}
+#ssGate#ssGate>#ssMusicTab[data-music-playing]>svg{animation:ssmNoteFloat 2.8s ease-in-out infinite!important}
+@keyframes ssmNoteFloat{0%,100%{transform:translateY(0)}25%{transform:translateY(-3px)}75%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){#ssGate#ssGate>#ssMusicTab[data-music-playing]>svg{animation:none!important}}
 #ssGate#ssGate>#ssMusicTab>svg path+path{display:none}
 #ssGate#ssGate[compact]>section:has(>#ssMusic:not([hidden])){width:min(280px,calc(100vw - 20px))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;height:auto!important;grid-template-rows:auto!important;padding:16px!important}
 #ssGate[compact] #ssMusic{height:auto}
